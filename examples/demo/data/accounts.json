@@ -1,0 +1,21 @@
+{
+  "users": [
+    { "id": "demo-user", "name": "Demo User", "accountId": "demo-001" }
+  ],
+  "accounts": [
+    {
+      "id": "demo-001",
+      "status": "active",
+      "invoices": [
+        { "id": "INV-1041", "status": "paid", "dueOn": "2026-10-15", "amountMinor": 4800, "currency": "CAD" },
+        { "id": "INV-1042", "status": "overdue", "dueOn": "2026-11-15", "amountMinor": 4800, "currency": "CAD" },
+        { "id": "INV-1043", "status": "open", "dueOn": "2026-12-15", "amountMinor": 4800, "currency": "CAD" }
+      ],
+      "activity": [
+        { "id": "ACT-1", "occurredOn": "2026-10-14", "description": "Invoice INV-1041 was paid." },
+        { "id": "ACT-2", "occurredOn": "2026-11-16", "description": "A reminder was sent for invoice INV-1042." },
+        { "id": "ACT-3", "occurredOn": "2026-11-21", "description": "Invoice INV-1043 was issued." }
+      ]
+    }
+  ]
+}

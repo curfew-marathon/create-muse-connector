@@ -1,0 +1,30 @@
+{
+  "name": "@musekit/demo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "data",
+    "public"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/fastify": "^2.0.1",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "fastify": "^5.12.8"
+  },
+  "scripts": {
+    "dev": "tsc -b && node dist/main.js",
+    "start": "node dist/main.js",
+    "demo:flow": "node dist/flow.js",
+    "demo:token": "node dist/token.js",
+    "demo:link": "node dist/flow.js --link",
+    "demo:report": "node dist/flow.js --report"
+  }
+}

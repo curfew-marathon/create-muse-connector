@@ -1,0 +1,54 @@
+{
+  "name": "create-muse-connector",
+  "version": "0.1.0",
+  "description": "TypeScript starter kit and muse-validate pre-flight CLI for Muse Connector Platform servers over MCP Streamable HTTP.",
+  "license": "MIT",
+  "keywords": [
+    "muse",
+    "muse-connector-platform",
+    "mcp",
+    "model-context-protocol",
+    "streamable-http",
+    "oauth2",
+    "pkce",
+    "rfc9728",
+    "fastify",
+    "typescript",
+    "cli",
+    "muse-validate"
+  ],
+  "private": false,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/cli.js",
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/scaffold.js",
+    "dist/starter.js",
+    "dist/starter-tsconfig.json",
+    "dist/template",
+    "dist/validator",
+    "CHANGELOG.md"
+  ],
+  "bin": {
+    "create-muse-connector": "dist/cli.js",
+    "muse-validate": "dist/validator/cli.js"
+  },
+  "scripts": {
+    "prepack": "npm --prefix ../.. run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/curfew-marathon/musekit.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/curfew-marathon/musekit#readme",
+  "bugs": {
+    "url": "https://github.com/curfew-marathon/musekit/issues"
+  }
+}

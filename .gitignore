@@ -1,0 +1,14 @@
+# Build, test, and npm pack output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.tgz
+*.log
+
+# Local settings
+.env
+.env.*
+!.env.example
+
+.DS_Store

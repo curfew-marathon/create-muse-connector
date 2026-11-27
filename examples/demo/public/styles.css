@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+  --canvas: #f4f6f8;
+  --surface: #fff;
+  --text: #172536;
+  --secondary: #485a6a;
+  --accent: #165b55;
+  --accent-hover: #114842;
+  --border: #d4dee5;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.shell {
+  max-inline-size: 50rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 6vw, 3rem) 1rem;
+}
+.shell--consent { max-inline-size: 36rem; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-block-size: 44px;
+  color: var(--text);
+  font-weight: 650;
+}
+.brand img { flex: none; }
+
+main { margin-block-start: 1.5rem; }
+.panel {
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+h1, h2, p, ol, dl { margin: 0; }
+h1 { font-size: clamp(1.875rem, 5vw, 2.75rem); line-height: 1.12; letter-spacing: -.025em; }
+h2 { font-size: 1.25rem; line-height: 1.3; }
+h1 + *, h2 + *, p + p, section + p { margin-block-start: 1rem; }
+section, form { margin-block-start: 1.5rem; }
+ol { padding-inline-start: 1.4rem; }
+li + li { margin-block-start: .5rem; }
+
+dt, .secondary { color: var(--secondary); }
+dd { margin: 0; font-weight: 650; }
+.permission {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--canvas);
+}
+.permission code { display: inline-block; font-weight: 400; }
+button {
+  display: block;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: .625rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: .625rem;
+  font: inherit;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--surface);
+  cursor: pointer;
+}
+button + button { margin-block-start: .5rem; }
+button:hover { background: var(--canvas); }
+.primary { background: var(--accent); color: var(--surface); }
+.primary:hover { background: var(--accent-hover); }
+
+footer { margin-block-start: 1.5rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+footer a { display: inline-flex; align-items: center; min-block-size: 44px; }

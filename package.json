@@ -1,0 +1,22 @@
+{
+  "name": "musekit",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "build": "tsc -b && node scripts/prepare-cli.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "clean": "tsc -b --clean",
+    "validate": "node packages/validator/dist/cli.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}
