@@ -2,12 +2,56 @@
 
 Facts checked against live sources, with date and method. Re-run `npm view` at install time; versions here are a snapshot, not a pin.
 
-## npm registry (checked 2026-11-23, `npm view <pkg> …`, Node v26.13.1 / npm 11.20.0)
+## Release verification (2026-11-28)
+
+[create-muse-connector@0.1.0](https://www.npmjs.com/package/create-muse-connector/v/0.1.0) is published and bundles both `create-muse-connector` and `muse-validate`. The [GitHub Actions run for the release commit](https://github.com/curfew-marathon/musekit/actions/runs/45936946448) passed all three matrix jobs.
+
+| Local runtime | Command | Passed | Failed | Skipped | SDK boundary guard |
+|---|---|---:|---:|---:|---|
+| Node v22.23.5 | `npm test` | 128 | 0 | 0 | Pass |
+| Node v24.22.3 | `npm test` | 128 | 0 | 0 | Pass |
+| Node v26.13.1 | `npm test` | 128 | 0 | 0 | Pass |
+
+The boundary checks cover manifests, runtime source, starter files, the bundled validator, and the generated project. The suite also confirms the source guard detects a forbidden import in a temporary fixture.
+
+**Container smoke test**
+
+- Built `examples/demo/Dockerfile` with `node:26-alpine` and zero engine warnings. The container ran Node v26.13.1 as UID 1000.
+- `GET /healthz` returned `200 {"ok":true}`. An unauthenticated `POST /mcp` returned `401` with a Bearer challenge advertising the configured HTTPS protected resource metadata URL and `read:account`.
+- The smoke test ran locally. Public HTTPS deployment and Muse Custom Connector linking remain unverified.
+
+**Published package smoke test**
+
+A fresh npm cache installed the registry package and scaffolded the connector in 3.5 seconds. The generated project's three tests passed. The release notes draft matches the changelog section in the published tarball byte for byte.
+
+The following output came from the bundled validator against that generated server, using a PKCE demo token in `MUSE_VALIDATE_TOKEN`:
+
+```text
+muse-validate  http://127.0.0.1:3000/mcp
+
+Endpoint
+  ✔ MCP endpoint uses HTTPS
+      http://127.0.0.1:3000/mcp (http allowed for loopback via --allow-http)
+
+Wire protocol
+  ✔ Unauthenticated request is challenged with 401
+      401, Bearer, resource_metadata=http://127.0.0.1:3000/.well-known/oauth-protected-resource
+  ✔ Protected resource metadata is valid (RFC 9728)
+      resource=http://127.0.0.1:3000/mcp
+  ✔ Authorization server metadata is valid (RFC 8414, OAuth 2.1 + PKCE S256)
+      issuer=http://127.0.0.1:3000
+  ✔ Authenticated initialize -> tools/list succeeds
+      protocol 2025-11-25, 1 tool(s): get_account_report
+  ✔ Every tool is annotated read-only
+      all tools set readOnlyHint: true
+
+6 passed, 0 warnings, 0 failed, 0 skipped. OK
+```
+
+## Dependency registry snapshot (checked 2026-11-23, `npm view <pkg> …`, Node v26.13.1 / npm 11.20.0)
 
 | Package | Exists | Latest | Last modified | License | Engines | Peer deps |
 |---|---|---|---|---|---|---|
-| `create-muse-connector` | **no (E404, name free)** | n/a | n/a | n/a | n/a | n/a |
-| `muse-validate` | **no (E404, name free)** | n/a | n/a | n/a | n/a | n/a |
 | `@modelcontextprotocol/fastify` | yes (v2+ confirmed) | 2.0.1 | 2026-10-02 | Apache-2.0 | node >=20 | `fastify ^5.2.0`, `@modelcontextprotocol/server ^2.3.0` |
 | `@modelcontextprotocol/server` | yes | 2.4.0 | 2026-10-23 | Apache-2.0 | node >=20 | none |
 | `@modelcontextprotocol/node` | yes | 2.1.2 | 2026-10-23 | Apache-2.0 | node >=20 | `@modelcontextprotocol/server ^2.4.0` |
@@ -17,17 +61,13 @@ Facts checked against live sources, with date and method. Re-run `npm view` at i
 | `@types/node` | yes | 26.6.6 | 2026-10-28 | MIT | n/a | n/a |
 
 Implications:
-- `@modelcontextprotocol/fastify` requires `fastify ^5` and `@modelcontextprotocol/server ^2.3`; `@modelcontextprotocol/node` requires `server ^2.4`. Milestone 2 must install `server` at ≥ 2.4.0 (latest satisfies both).
+- `@modelcontextprotocol/fastify` requires `fastify ^5` and `@modelcontextprotocol/server ^2.3`; `@modelcontextprotocol/node` requires `server ^2.4`. The lockfile uses `server` 2.4.0.
 - The listed MCP packages and optional client SDK declare `node >=20`. Musekit applies its own runtime floor.
 - `typescript` 7.0.2 installed and `tsc -b` works with our strict, `nodenext` config.
 
-## Registry login
+## Validator packaging
 
-`npm whoami` fails: not logged in on this machine. Publishing (name reservation) needs `npm login` first.
-
-## Decision: validator packaging
-
-The `packages/validator` workspace stays private. Milestone 5 bundles its executable as the second `bin` in `create-muse-connector`. On 2026-11-24, `npm view create-muse-connector version` returned E404 and `npm pack --dry-run` listed both executables and their supporting files.
+The `packages/validator` workspace is private. The public npm package ships its compiled CLI as a second executable, `muse-validate`.
 
 ## Repository toolchain (checked 2026-11-23)
 

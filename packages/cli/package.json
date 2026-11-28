@@ -1,7 +1,7 @@
 {
   "name": "create-muse-connector",
   "version": "0.1.0",
-  "description": "TypeScript starter kit and muse-validate pre-flight CLI for Muse Connector Platform servers over MCP Streamable HTTP.",
+  "description": "TypeScript and Fastify starter for Muse Connector Platform Streamable HTTP MCP servers with OAuth 2.1 PKCE, RFC 9728 discovery, and muse-validate.",
   "license": "MIT",
   "keywords": [
     "muse",

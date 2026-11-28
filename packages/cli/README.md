@@ -1,10 +1,14 @@
-# create-muse-connector: TypeScript MCP starter for Muse Connector Platform
+# create-muse-connector
 
-A TypeScript starter kit and pre-flight validator for remote Model Context Protocol (MCP) servers on the Muse Connector Platform. Use `create-muse-connector` to scaffold a Fastify server over Streamable HTTP and `muse-validate` to check it before you share it.
+`create-muse-connector` is a TypeScript and Fastify starter for building Streamable HTTP MCP (Model Context Protocol) servers for the Muse Connector Platform. It includes OAuth 2.1 PKCE, RFC 9728 discovery, and the `muse-validate` pre-flight CLI.
+
+[![CI](https://github.com/curfew-marathon/musekit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/curfew-marathon/musekit/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/create-muse-connector)](https://www.npmjs.com/package/create-muse-connector)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/curfew-marathon/musekit/blob/main/LICENSE)
 
 ## 60-second quickstart
 
-Requires Node.js 22 or later. After the npm release, scaffold and start the server:
+Requires Node.js 22 or later. Scaffold and start the server:
 
 ```sh
 npx create-muse-connector my-connector --yes
@@ -23,6 +27,14 @@ MUSE_VALIDATE_TOKEN="$(npm run -s demo:token)" &&
 
 The package ships both executables. The wire check verifies discovery and authenticated tool listing. To try the report yourself, run `npm run demo:link` and open the URL it prints.
 
+## What the starter sets up
+
+| From scratch | With `npx create-muse-connector` |
+|---|---|
+| Wire up Streamable HTTP, the MCP handshake, and Bearer challenges. | Start Fastify with an authenticated `/mcp` endpoint and a working read-only tool. |
+| Implement OAuth 2.1 PKCE S256, redirect validation, consent, and RFC 9728 discovery. | Configure your client ID, secret, and callback on the provided OAuth server. |
+| Create the public pages and icon, then check the endpoint. | Use the included assets and run the bundled `muse-validate` CLI. |
+
 ## Test in Claude Code
 
 With the local server running, run these commands from `my-connector`. Enter `dev-only-secret-change-me` at the client secret prompt.
@@ -35,13 +47,15 @@ claude mcp login muse-demo
 
 Approve Read Only access in the browser, then ask Claude Code “What needs attention on my demo account?” [Claude Code MCP setup](https://code.claude.com/docs/en/mcp#use-pre-configured-oauth-credentials)
 
-## Test as a Custom Connector in Muse
+## Try it in Muse
 
-Use a publicly reachable HTTPS deployment. Ask Muse:
+Muse needs a public HTTPS deployment for this Custom Connector setup. Deploy the reference demo from `examples/demo/Dockerfile` on Fly.io, Render, or Railway. Localhost is for local testing with `muse-validate` and Claude Code. [Deployment guide](https://github.com/curfew-marathon/musekit/blob/main/examples/demo/README.md)
+
+Paste this into Muse and replace the example origin with your deployment:
 
 > Create a Custom Connector named Muse Demo for the Streamable HTTP MCP endpoint https://connector.example.com/mcp.
 
-Replace the example origin with yours. If the setup offers static OAuth client credentials, give it your configured client ID and secret through the credential prompt. Add the exact callback URI provided by the client to `DEMO_REDIRECT_URIS` on the server. The starter requires a pre-registered OAuth client. When the consent screen opens, approve Read Only access and ask “What needs attention on my demo account?” [Meta Help Center](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/)
+The demo requires a pre-registered OAuth client. If Muse offers static OAuth credentials, supply them through the credential prompt and register the exact callback URI in `DEMO_REDIRECT_URIS`. When the consent screen opens, approve Read Only access and ask “What needs attention on my demo account?” [Meta Help Center](https://www.meta.com/en-gb/help/superintelligence/1687253048996149/)
 
 ## What's included
 
@@ -54,6 +68,10 @@ Replace the example origin with yours. If the setup offers static OAuth client c
 | `muse-validate` | Pre-flight checks for the live MCP endpoint, OAuth discovery, and submission assets |
 
 This kit builds the hosted MCP server. `@muse-code/sdk` is a client SDK reserved for optional end-to-end test harnesses and is absent from connector runtime code, generated projects, and the validator.
+
+## Verification
+
+See the [verification matrix](https://github.com/curfew-marathon/musekit/blob/main/docs/VERIFIED.md) for Node 22, 24, and 26 test results, the SDK boundary guard, the local Docker smoke test, and a wire probe of the published package.
 
 ## Deploy and run the full validator
 
