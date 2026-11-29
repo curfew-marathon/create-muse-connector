@@ -2,9 +2,9 @@
 
 `create-muse-connector` is a TypeScript and Fastify starter for building Streamable HTTP MCP (Model Context Protocol) servers for the Muse Connector Platform. It includes OAuth 2.1 PKCE, RFC 9728 discovery, and the `muse-validate` pre-flight CLI.
 
-[![CI](https://github.com/curfew-marathon/musekit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/curfew-marathon/musekit/actions/workflows/ci.yml)
+[![CI](https://github.com/curfew-marathon/create-muse-connector/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/curfew-marathon/create-muse-connector/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/create-muse-connector)](https://www.npmjs.com/package/create-muse-connector)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/curfew-marathon/musekit/blob/main/LICENSE)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/curfew-marathon/create-muse-connector/blob/main/LICENSE)
 
 ## 60-second quickstart
 
@@ -49,7 +49,7 @@ Approve Read Only access in the browser, then ask Claude Code “What needs atte
 
 ## Try it in Muse
 
-Muse needs a public HTTPS deployment for this Custom Connector setup. Deploy the reference demo from `examples/demo/Dockerfile` on Fly.io, Render, or Railway. Localhost is for local testing with `muse-validate` and Claude Code. [Deployment guide](https://github.com/curfew-marathon/musekit/blob/main/examples/demo/README.md)
+Muse needs a public HTTPS deployment for this Custom Connector setup. Deploy the reference demo from `examples/demo/Dockerfile` on Fly.io, Render, or Railway. Localhost is for local testing with `muse-validate` and Claude Code. [Deployment guide](https://github.com/curfew-marathon/create-muse-connector/blob/main/examples/demo/README.md)
 
 Paste this into Muse and replace the example origin with your deployment:
 
@@ -71,7 +71,7 @@ This kit builds the hosted MCP server. `@muse-code/sdk` is a client SDK reserved
 
 ## Verification
 
-See the [verification matrix](https://github.com/curfew-marathon/musekit/blob/main/docs/VERIFIED.md) for Node 22, 24, and 26 test results, the SDK boundary guard, the local Docker smoke test, and a wire probe of the published package.
+See the [verification matrix](https://github.com/curfew-marathon/create-muse-connector/blob/main/docs/VERIFIED.md) for Node 22, 24, and 26 test results, the SDK boundary guard, the local Docker smoke test, and a wire probe of the published package.
 
 ## Deploy and run the full validator
 

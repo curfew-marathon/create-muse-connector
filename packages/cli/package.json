@@ -44,11 +44,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/curfew-marathon/musekit.git",
+    "url": "git+https://github.com/curfew-marathon/create-muse-connector.git",
     "directory": "packages/cli"
   },
-  "homepage": "https://github.com/curfew-marathon/musekit#readme",
+  "homepage": "https://github.com/curfew-marathon/create-muse-connector#readme",
   "bugs": {
-    "url": "https://github.com/curfew-marathon/musekit/issues"
+    "url": "https://github.com/curfew-marathon/create-muse-connector/issues"
   }
 }
