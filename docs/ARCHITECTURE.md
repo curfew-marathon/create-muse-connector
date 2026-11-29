@@ -5,7 +5,7 @@ npm package names and versions were checked on 2026-11-23 (see [VERIFIED.md](./V
 ## Packages
 
 ```
-musekit/
+create-muse-connector/
 ├─ packages/cli        create-muse-connector: scaffolder, ships templates
 ├─ packages/validator  muse-validate: library + CLI, fetch only
 ├─ examples/demo       hosted connector + local demo account service + consent UI

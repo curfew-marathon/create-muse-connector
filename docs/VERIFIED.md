@@ -4,7 +4,7 @@ Facts checked against live sources, with date and method. Re-run `npm view` at i
 
 ## Release verification (2026-11-28)
 
-[create-muse-connector@0.1.0](https://www.npmjs.com/package/create-muse-connector/v/0.1.0) is published and bundles both `create-muse-connector` and `muse-validate`. The [GitHub Actions run for the release commit](https://github.com/curfew-marathon/musekit/actions/runs/45936946448) passed all three matrix jobs.
+[create-muse-connector@0.1.0](https://www.npmjs.com/package/create-muse-connector/v/0.1.0) is published and bundles both `create-muse-connector` and `muse-validate`. The [GitHub Actions run for the release commit](https://github.com/curfew-marathon/create-muse-connector/actions/runs/45936946448) passed all three matrix jobs.
 
 | Local runtime | Command | Passed | Failed | Skipped | SDK boundary guard |
 |---|---|---:|---:|---:|---|
@@ -62,7 +62,7 @@ Wire protocol
 
 Implications:
 - `@modelcontextprotocol/fastify` requires `fastify ^5` and `@modelcontextprotocol/server ^2.3`; `@modelcontextprotocol/node` requires `server ^2.4`. The lockfile uses `server` 2.4.0.
-- The listed MCP packages and optional client SDK declare `node >=20`. Musekit applies its own runtime floor.
+- The listed MCP packages and optional client SDK declare `node >=20`. The scaffolder and generated projects require Node.js 22 or later.
 - `typescript` 7.0.2 installed and `tsc -b` works with our strict, `nodenext` config.
 
 ## Validator packaging

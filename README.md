@@ -2,9 +2,9 @@
 
 `create-muse-connector` is a TypeScript and Fastify starter for building Streamable HTTP MCP (Model Context Protocol) servers for the Muse Connector Platform. It includes OAuth 2.1 PKCE, RFC 9728 discovery, and the `muse-validate` pre-flight CLI.
 
-[![CI](https://github.com/curfew-marathon/musekit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/curfew-marathon/musekit/actions/workflows/ci.yml)
+[![CI](https://github.com/curfew-marathon/create-muse-connector/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/curfew-marathon/create-muse-connector/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/create-muse-connector)](https://www.npmjs.com/package/create-muse-connector)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/curfew-marathon/musekit/blob/main/LICENSE)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](https://github.com/curfew-marathon/create-muse-connector/blob/main/LICENSE)
 
 ## 60-second quickstart
 
@@ -132,7 +132,7 @@ The argument is the **full MCP endpoint URL**, not the site root.
 
 ## Deploy the reference demo
 
-Build from the repository root with `docker build -f examples/demo/Dockerfile -t musekit-demo .`. The Node 26 Alpine image listens on port 3000 by default and exposes `GET /healthz`. See the [deployment guide](./examples/demo/README.md) for production configuration and authenticated HTTPS validation.
+Build from the repository root with `docker build -f examples/demo/Dockerfile -t create-muse-connector-demo .`. The Node 26 Alpine image listens on port 3000 by default and exposes `GET /healthz`. See the [deployment guide](./examples/demo/README.md) for production configuration and authenticated HTTPS validation.
 
 ## Monorepo structure
 

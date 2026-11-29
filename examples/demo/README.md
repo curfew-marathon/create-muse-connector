@@ -5,7 +5,7 @@ Set the build context to the repository root and the Dockerfile path to
 `node` user. Build it locally from the repository root.
 
 ```sh
-docker build -f examples/demo/Dockerfile -t musekit-demo .
+docker build -f examples/demo/Dockerfile -t create-muse-connector-demo .
 ```
 
 Use one instance because the OAuth store is in memory. Terminate TLS at the
